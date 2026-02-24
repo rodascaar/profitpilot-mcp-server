@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "profitpilot": {
+      "command": "node",
+      "args": ["/Users/home/Downloads/agente-mcp-ecomerce/profitpilot-mcp-server/dist/index.js"],
+      "description": "ProfitPilot MCP Server - Usa el modelo de Claude Desktop para razonamiento guiado. NO requiere LLMs externos."
+    }
+  }
+}

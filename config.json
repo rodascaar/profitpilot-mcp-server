@@ -1,0 +1,82 @@
+{
+  "mode": "chain-of-thought",
+  "modeDescription": "Chain of Thought: Usa el modelo del cliente MCP para razonamiento. No requiere LLM externo. Compatible con Claude Desktop, Cursor, etc. | http: Usa un LLM externo vía HTTP (LM Studio, Ollama, etc.)",
+  "llm": {
+    "baseUrl": "http://localhost:1234",
+    "defaultModel": "qwen2.5:32b",
+    "timeout": 60000,
+    "maxRetries": 3,
+    "apiKey": ""
+  },
+  "lmStudio": {
+    "baseUrl": "http://localhost:1234",
+    "defaultModel": "qwen2.5:32b",
+    "timeout": 60000,
+    "maxRetries": 3
+  },
+  "quorum": {
+    "effortRouter": {
+      "tactical": { "maxRetries": 1, "agents": ["data-intelligence", "operations"], "subtasks": 1 },
+      "operational": { "maxRetries": 2, "agents": ["data-intelligence", "revenue", "customer"], "subtasks": 2 },
+      "strategic": { "maxRetries": 3, "agents": ["financial", "scenario", "global-constraint"], "subtasks": 3 }
+    },
+    "agentRoles": {
+      "data-intelligence": "Analiza métricas reales y detecta anomalías en datos de ecommerce.",
+      "revenue": "Calcula impacto financiero, LTV, CLV y márgenes por canal.",
+      "financial": "Modela cash flow, working capital y payback period.",
+      "competitor": "Monitorea precios, tendencias y movimientos del mercado.",
+      "customer": "Interpreta comportamiento de clientes y señales de churn.",
+      "operations": "Gestiona inventario, forecasting y logística.",
+      "scenario": "Simula escenarios y evalúa riesgos de decisiones.",
+      "execution": "Ejecuta acciones automáticas en plataformas conectadas.",
+      "global-constraint": "Identifica cuellos de botella y prioriza decisiones globales."
+    },
+    "verification": {
+      "threshold": 7,
+      "dimensions": ["Impacto financiero", "Viabilidad operativa", "Riesgo mitigado", "Consistencia estratégica"]
+    },
+    "deepReasoning": {
+      "maxIterations": 5,
+      "minConfidence": 0.7,
+      "enableSelfCritique": true,
+      "enableApproachChange": true,
+      "verbose": false
+    },
+    "reasoningModes": {
+      "defaultMode": "retry",
+      "retryConfig": {
+        "maxRetries": 3,
+        "enableDeepReasoning": true
+      },
+      "programmaticConfig": {
+        "enableKeywordAnalysis": true,
+        "enablePatternMatching": true,
+        "enableHeuristicRules": true
+      },
+      "hybridConfig": {
+        "llmThreshold": 0.7,
+        "programmaticFirst": true
+      },
+      "embeddedConfig": {
+        "modelType": "transformersjs",
+        "useWebGPU": false
+      }
+    }
+  },
+  "profitpilot": {
+    "businessRoles": {
+      "ceo": ["revenue", "financial", "global-constraint"],
+      "cmo": ["revenue", "customer", "competitor"],
+      "ecommerce": ["data-intelligence", "customer", "operations"],
+      "operations": ["operations", "scenario"],
+      "growth": ["revenue", "customer", "execution"],
+      "cfo": ["financial", "scenario", "global-constraint"]
+    },
+    "connectors": {
+      "shopify": { "enabled": false, "apiKey": "" },
+      "google-ads": { "enabled": false, "developerToken": "" },
+      "meta-ads": { "enabled": false, "accessToken": "" },
+      "ga4": { "enabled": false, "propertyId": "" }
+    }
+  }
+}
